@@ -44,7 +44,8 @@ button, .btnlike { cursor: pointer; font-weight: 600; text-align: center; text-d
   background: color-mix(in srgb, var(--bg) 90%, transparent);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
-.brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.1rem; color: var(--fg); text-decoration: none; }
+.brand { font-weight: 800; font-size: 1.05rem; color: var(--muted); }
+.page-title { font-size: 1.75rem; font-weight: 800; letter-spacing: -.03em; padding: 4px 2px 0; }
 .brand img { border-radius: 7px; }
 .top-acts { display: flex; gap: 6px; }
 

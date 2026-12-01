@@ -166,7 +166,6 @@ function render() {
   const soon = sorted.find((it) => { const d = dday(fromIso(it.end)); return d >= 0 && d <= 3; });
   renderSaved();
   $('family').hidden = !sorted.length;
-  $('pro-badge').hidden = !isPro();
 }
 
 // 기한 하나를 누르면 아래에서 할 일이 올라옴
@@ -236,7 +235,7 @@ function renderSaved() {
   $('saved-count').textContent = `${thisYear.length}건`;
   const ul = $('saved-detail'); ul.innerHTML = '';
   if (!isPro()) {
-    $('saved').innerHTML = '올해 아낀 돈 <b>보기</b>';
+    $('saved').hidden = true;
     $('saved-total').textContent = '●●,●●●원';
     $('saved-total').classList.add('locked');
     $('saved-lock').hidden = false;
