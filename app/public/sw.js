@@ -1,4 +1,4 @@
-const CACHE = 'nz-v2';
+const CACHE = 'nz-v3';
 const ASSETS = ['/', '/app.css', '/app.js', '/manifest.webmanifest', '/icon-192.png'];
 
 self.addEventListener('install', (e) => {
