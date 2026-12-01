@@ -206,9 +206,9 @@ async function scheduleNotif(it) {
     const list = [];
     for (const [before, k] of [[3, 1], [1, 2]]) {
       const at = new Date(end); at.setDate(at.getDate() - before); at.setHours(9, 0, 0, 0);
-      if (at.getTime() > now) list.push({ id: nid(it, k), title: `${it.name} ${TYPES[it.type].label} D-${before}`, body: `${md(end)}까지예요. ${notifText(it)}`, schedule: { at, allowWhileIdle: true } });
+      if (at.getTime() > now) list.push({ id: nid(it, k), title: `${it.name} ${TYPES[it.type].label} D-${before}`, body: `${md(end)}까지예요. ${notifText(it)}`, schedule: { at, allowWhileIdle: true }, isExactNotification: false });
     }
-    if (!list.length) list.push({ id: nid(it, 3), title: `${it.name} ${TYPES[it.type].label} ${label(dday(end))}`, body: `${md(end)}까지예요. ${notifText(it)}`, schedule: { at: new Date(now + 5000), allowWhileIdle: true } });
+    if (!list.length) list.push({ id: nid(it, 3), title: `${it.name} ${TYPES[it.type].label} ${label(dday(end))}`, body: `${md(end)}까지예요. ${notifText(it)}`, schedule: { at: new Date(now + 5000), allowWhileIdle: true }, isExactNotification: false });
     await cancelNotif(it);
     await notif.schedule({ notifications: list });
     it.cal = true; save(); track('notif', it.type); render();

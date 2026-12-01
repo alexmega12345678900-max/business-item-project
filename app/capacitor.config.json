@@ -4,7 +4,8 @@
   "webDir": "public",
   "plugins": {
     "LocalNotifications": {
-      "iconColor": "#0f7a5c"
+      "smallIcon": "ic_stat_nz",
+      "iconColor": "#161616"
     }
   }
 }
