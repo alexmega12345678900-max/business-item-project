@@ -155,12 +155,11 @@ function render() {
     const d = dday(fromIso(it.end));
     const li = document.createElement('li');
     li.className = `${d >= 0 && d <= 3 ? 'urgent' : ''}${d < 0 ? ' past' : ''}`;
-    li.innerHTML = '<button class="item-btn"><span class="dday"></span><span class="info"><b></b><small></small></span><span class="state"></span></button>';
+    li.innerHTML = '<button class="item-btn"><span class="info"><b></b><small></small></span><span class="dday"></span></button>';
     li.querySelector('.dday').textContent = label(d);
     li.querySelector('b').textContent = it.name;
     li.querySelector('small').textContent = `${TYPES[it.type].label} · ${md(fromIso(it.end))}`;
-    const st = li.querySelector('.state');
-    if (it.cal) { st.innerHTML = BELL; st.classList.add('on'); st.title = '알림 켜짐'; }
+    if (it.cal) li.querySelector('small').insertAdjacentHTML('beforeend', BELL);
     li.querySelector('button').onclick = () => openItem(it);
     list.append(li);
   }

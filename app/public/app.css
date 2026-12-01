@@ -65,16 +65,17 @@ button, .btnlike { cursor: pointer; font-weight: 600; text-align: center; text-d
 
 .alert { background: var(--danger-soft); color: var(--fg); border-radius: 12px; padding: 10px 14px; font-weight: 600; font-size: .95rem; }
 
-.list { display: grid; gap: 8px; list-style: none; }
-.item-btn { width: 100%; display: grid; grid-template-columns: 4.2rem 1fr auto; align-items: center; gap: 12px; padding: 14px; border-radius: 16px; text-align: left; font-weight: 400; min-height: 72px; }
-.dday { min-width: 4.2rem; text-align: center; font-weight: 800; font-size: .95rem; color: var(--accent); background: var(--accent-soft); border-radius: 10px; padding: .45rem 0; display: inline-block; }
-.urgent .dday, .dday.urgent { color: #fff; background: var(--danger); }
-.past { opacity: .5; }
-.item-btn .info { min-width: 0; display: grid; }
-.item-btn b { font-size: 1.02rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.item-btn small { color: var(--muted); font-size: .86rem; }
-.item-btn .state { color: var(--faint); font-size: .8rem; display: flex; align-items: center; gap: 4px; }
-.item-btn .state.on { color: var(--accent); }
+.list { list-style: none; background: var(--card); border-radius: 18px; overflow: hidden; }
+.list li + li .item-btn { border-top: 1px solid var(--line); }
+.item-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border: 0; border-radius: 0; background: none; text-align: left; font-weight: 400; min-height: 68px; }
+.item-btn:active { background: var(--bg); }
+.dday { font-weight: 800; font-size: 1.05rem; color: var(--fg); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.urgent .dday, .dday.urgent { color: var(--danger); }
+.past { opacity: .45; }
+.item-btn .info { min-width: 0; display: grid; gap: 1px; }
+.item-btn b { font-size: 1.02rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item-btn small { color: var(--muted); font-size: .86rem; display: flex; align-items: center; gap: 5px; }
+.item-btn small svg { color: var(--accent); }
 .list-acts { display: flex; justify-content: flex-end; }
 
 .pro-card { display: grid; gap: 2px; text-decoration: none; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
@@ -142,7 +143,8 @@ input, select { font-size: 16px; }
 .sub-row .samples { gap: 4px; }
 .confirm .edit { flex: 1; text-align: right; }
 .confirm .edit[open] { flex-basis: 100%; text-align: left; }
-.item-head { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.item-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.item-head .dday { order: 2; font-size: 1.2rem; }
 .item-head span:last-child { display: grid; min-width: 0; }
 .item-head b { font-size: 1.15rem; overflow-wrap: anywhere; }
 .item-head small { color: var(--muted); }
