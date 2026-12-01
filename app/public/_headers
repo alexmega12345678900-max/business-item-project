@@ -5,3 +5,11 @@
 /nochimzero.apk
   Content-Type: application/vnd.android.package-archive
   Cache-Control: no-cache
+/app.js
+  Cache-Control: no-cache
+/app.css
+  Cache-Control: no-cache
+/
+  Cache-Control: no-cache
+/premium.html
+  Cache-Control: no-cache
